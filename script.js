@@ -1,4 +1,7 @@
 let partsData = [];
+let filteredParts = [];
+let currentPage = 1;
+const PAGE_SIZE = 24;
 
 const categoryLabels = {
   engine: "Engine & Turbo", used: "Used Parts", suspension: "Suspension", brakes: "Brakes",
@@ -60,13 +63,18 @@ function formatPrice(part) {
 }
 function displayParts(parts) {
   const container = document.getElementById("products");
-  document.getElementById("results-count").textContent = parts.length + (parts.length === 1 ? " PART FOUND" : " PARTS FOUND");
+  const totalPages = Math.max(1, Math.ceil(parts.length / PAGE_SIZE));
+  currentPage = Math.min(currentPage, totalPages);
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageParts = parts.slice(start, start + PAGE_SIZE);
+  document.getElementById("results-count").textContent = parts.length + (parts.length === 1 ? " PART FOUND" : " PARTS FOUND") + (parts.length ? " · SHOWING " + (start + 1) + "–" + Math.min(start + PAGE_SIZE, parts.length) : "");
   container.innerHTML = "";
+  renderPagination(totalPages);
   if (!parts.length) {
     container.innerHTML = '<div class="empty-state"><strong>No parts match those filters.</strong>Try widening your search or clearing the filters.</div>';
     return;
   }
-  parts.forEach(part => {
+  pageParts.forEach(part => {
     const name = escapeHTML(part.name || "MK4 Golf part");
     const category = escapeHTML(categoryLabels[part.category] || "MK4 Part");
     const price = escapeHTML(formatPrice(part));
@@ -100,7 +108,32 @@ function displayParts(parts) {
     container.appendChild(div);
   });
 }
+function renderPagination(totalPages) {
+  const nav = document.getElementById("pagination");
+  if (!nav) return;
+  nav.innerHTML = "";
+  if (totalPages <= 1) return;
+  const addButton = (label, page, disabled, active = false) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.disabled = disabled;
+    if (active) button.setAttribute("aria-current", "page");
+    button.addEventListener("click", () => {
+      currentPage = page;
+      displayParts(filteredParts);
+      document.getElementById("parts").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    nav.appendChild(button);
+  };
+  addButton("← PREVIOUS", currentPage - 1, currentPage === 1);
+  const first = Math.max(1, currentPage - 2);
+  const last = Math.min(totalPages, currentPage + 2);
+  for (let page = first; page <= last; page++) addButton(String(page), page, false, page === currentPage);
+  addButton("NEXT →", currentPage + 1, currentPage === totalPages);
+}
 function filterParts() {
+  currentPage = 1;
   const search = controls.search.value.trim().toLowerCase();
   const category = controls.category.value;
   const priceRange = controls.price.value;
@@ -118,7 +151,8 @@ function filterParts() {
         priceRange === "50-100" ? p > 50 && p <= 100 : p > 100));
     return searchMatch && categoryMatch && priceMatch && matchesType(part, type) && matchesVehicle(part, vehicle);
   });
-  displayParts(filtered);
+  filteredParts = filtered;
+  displayParts(filteredParts);
 }
 Object.values(controls).forEach(control => {
   control.addEventListener(control.tagName === "INPUT" ? "input" : "change", filterParts);
