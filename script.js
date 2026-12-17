@@ -18,7 +18,7 @@ const controls = {
 
 fetch("./data.json?updated=" + Date.now(), { cache: "no-store" })
   .then(res => { if (!res.ok) throw new Error("Could not load data.json"); return res.json(); })
-  .then(data => { partsData = Array.isArray(data) ? data : []; filterParts(); })
+  .then(data => { partsData = Array.isArray(data) ? data : []; renderBestSellers(); filterParts(); })
   .catch(error => {
     console.error("Fetch error:", error);
     document.getElementById("results-count").textContent = "CATALOG UNAVAILABLE";
@@ -61,6 +61,43 @@ function formatPrice(part) {
   const n = priceNumber(part);
   return n === null ? "Check listing" : "$" + n.toFixed(2);
 }
+function createProductCard(part, isPick = false) {
+  const name = escapeHTML(part.name || "MK4 Golf part");
+  const category = escapeHTML(categoryLabels[part.category] || "MK4 Part");
+  const price = escapeHTML(formatPrice(part));
+  const image = String(part.image || "").trim();
+  const ebay = String(part.ebay || "").trim();
+  const amazon = String(part.amazon || "").trim();
+  const text = searchableText(part);
+  const fitment = [];
+  if (/\\bgolf\\b/i.test(text)) fitment.push("Golf");
+  if (/\\bgti\\b/i.test(text)) fitment.push("GTI");
+  if (/\\bjetta\\b/i.test(text)) fitment.push("Jetta");
+  if (/\\b1[.]?8\\s*t\\b|1\\.8t/i.test(text)) fitment.push("1.8T");
+  if (/\\b2[.]?0\\s*l\\b|2\\.0l/i.test(text)) fitment.push("2.0L");
+  if (/\\bvr6\\b|\\br32\\b/i.test(text)) fitment.push("VR6/R32");
+  const imageMarkup = image
+    ? '<img src="' + escapeHTML(image) + '" alt="' + name + '" loading="lazy" onerror="this.style.display=\\'none\\';this.parentElement.innerHTML=\\'<div class=&quot;image-placeholder&quot;>MK4 PART</div>\\'">'
+    : '<div class="image-placeholder">MK4 PART</div>';
+  const amazonButton = /^https?:\\/\\//i.test(amazon) ? '<a href="' + escapeHTML(amazon) + '" target="_blank" rel="noopener noreferrer sponsored" class="btn amazon">AMAZON ↗</a>' : "";
+  const ebayButton = /^https?:\\/\\//i.test(ebay) ? '<a href="' + escapeHTML(ebay) + '" target="_blank" rel="noopener noreferrer sponsored" class="btn ebay">VIEW ON EBAY ↗</a>' : "";
+  const div = document.createElement("article");
+  div.className = "card" + (isPick ? " pick-card" : "");
+  div.innerHTML = '<div class="card-image">' + imageMarkup + '</div><div class="card-content">' +
+    (isPick ? '<div class="pick-label">FEATURED PICK</div>' : '') +
+    '<div class="card-category">' + category + '</div><h3>' + name + '</h3>' +
+    (fitment.length ? '<p class="fitment-label">MENTIONS: ' + escapeHTML(fitment.join(" · ")) + '</p>' : '') +
+    '<p class="price">' + price + '</p><div class="card-actions">' + amazonButton + ebayButton + '</div></div>';
+  return div;
+}
+function renderBestSellers() {
+  const container = document.getElementById("best-sellers");
+  if (!container) return;
+  const pickIds = ["featured-rev9-mk4-fwd-hyper-street-ii","v1|162415839734|0","v1|262606165647|0","v1|300368720479|0","v1|334912570008|0"];
+  const picks = pickIds.map(id => partsData.find(part => part.id === id)).filter(Boolean);
+  container.innerHTML = "";
+  picks.forEach(part => container.appendChild(createProductCard(part, true)));
+}
 function displayParts(parts) {
   const container = document.getElementById("products");
   const totalPages = Math.max(1, Math.ceil(parts.length / PAGE_SIZE));
@@ -74,39 +111,7 @@ function displayParts(parts) {
     container.innerHTML = '<div class="empty-state"><strong>No parts match those filters.</strong>Try widening your search or clearing the filters.</div>';
     return;
   }
-  pageParts.forEach(part => {
-    const name = escapeHTML(part.name || "MK4 Golf part");
-    const category = escapeHTML(categoryLabels[part.category] || "MK4 Part");
-    const price = escapeHTML(formatPrice(part));
-    const image = String(part.image || "").trim();
-    const ebay = String(part.ebay || "").trim();
-    const amazon = String(part.amazon || "").trim();
-    const text = searchableText(part);
-    const tags = [];
-    if (part.condition === "used" || /\b(used|pre-owned|salvage|for parts or not working)\b/i.test(String(part.name || ""))) tags.push("USED");
-    if (/\boem\b|genuine volkswagen|genuine vw|original equipment/i.test(text)) tags.push("OEM CLAIM IN LISTING");
-    if (/performance|upgrade|racing|sport|coilover|turbo|intercooler|downpipe/i.test(text)) tags.push("PERFORMANCE");
-    const fitment = [];
-    if (/\bgolf\b/i.test(text)) fitment.push("Golf");
-    if (/\bgti\b/i.test(text)) fitment.push("GTI");
-    if (/\bjetta\b/i.test(text)) fitment.push("Jetta");
-    if (/\b1[.]?8\s*t\b|1\.8t/i.test(text)) fitment.push("1.8T");
-    if (/\b2[.]?0\s*l\b|2\.0l/i.test(text)) fitment.push("2.0L");
-    if (/\bvr6\b|\br32\b/i.test(text)) fitment.push("VR6/R32");
-    const imageMarkup = image
-      ? '<img src="' + escapeHTML(image) + '" alt="' + name + '" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.innerHTML=\'<div class=&quot;image-placeholder&quot;>MK4 PART</div>\'">'
-      : '<div class="image-placeholder">MK4 PART</div>';
-    const amazonButton = /^https?:\/\//i.test(amazon) ? '<a href="' + escapeHTML(amazon) + '" target="_blank" rel="noopener noreferrer sponsored" class="btn amazon">AMAZON ↗</a>' : "";
-    const ebayButton = /^https?:\/\//i.test(ebay) ? '<a href="' + escapeHTML(ebay) + '" target="_blank" rel="noopener noreferrer sponsored" class="btn ebay">VIEW ON EBAY ↗</a>' : "";
-    const div = document.createElement("article");
-    div.className = "card";
-    div.innerHTML = '<div class="card-image">' + imageMarkup + '</div><div class="card-content">' +
-      '<div class="card-category">' + category + '</div><h3>' + name + '</h3>' +
-      (fitment.length ? '<p class="fitment-label">MENTIONS: ' + escapeHTML(fitment.join(" · ")) + '</p>' : '') +
-      (tags.length ? '<div class="product-tags">' + tags.map(tag => '<span>' + escapeHTML(tag) + '</span>').join("") + '</div>' : '') +
-      '<p class="price">' + price + '</p><div class="card-actions">' + amazonButton + ebayButton + '</div></div>';
-    container.appendChild(div);
-  });
+  pageParts.forEach(part => container.appendChild(createProductCard(part)));
 }
 function renderPagination(totalPages) {
   const nav = document.getElementById("pagination");
