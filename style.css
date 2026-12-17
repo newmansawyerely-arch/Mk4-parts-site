@@ -203,3 +203,8 @@ select option { background:#17232d; color:white; }
 .fitment-panel{padding:30px;margin-top:30px;border:1px solid var(--line);background:#15222c}
 .guide-cta{text-align:center;border:0}
 @media(max-width:650px){.home-nav{gap:10px}.home-nav a{font-size:9px}.guide-hero{padding:48px 0 36px}.buy-card{grid-template-columns:1fr;gap:12px}.buy-card img{height:190px}.buying-guide{padding-left:18px;padding-right:18px}.guide-copy{padding:32px 0}}
+
+/* Clear secondary action in the homepage hero */
+.hero-secondary-link { display:inline-block; margin:0 0 0 16px; padding:13px 0; color:#e8edef; font-size:10px; font-weight:800; letter-spacing:1px; text-decoration:none; }
+.hero-secondary-link:hover { color:var(--accent); }
+@media(max-width:520px) { .hero-secondary-link { margin-left:12px; font-size:9px; } }
