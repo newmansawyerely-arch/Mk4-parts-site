@@ -70,17 +70,17 @@ function createProductCard(part, isPick = false) {
   const amazon = String(part.amazon || "").trim();
   const text = searchableText(part);
   const fitment = [];
-  if (/\\bgolf\\b/i.test(text)) fitment.push("Golf");
-  if (/\\bgti\\b/i.test(text)) fitment.push("GTI");
-  if (/\\bjetta\\b/i.test(text)) fitment.push("Jetta");
-  if (/\\b1[.]?8\\s*t\\b|1\\.8t/i.test(text)) fitment.push("1.8T");
-  if (/\\b2[.]?0\\s*l\\b|2\\.0l/i.test(text)) fitment.push("2.0L");
-  if (/\\bvr6\\b|\\br32\\b/i.test(text)) fitment.push("VR6/R32");
+  if (text.includes("golf")) fitment.push("Golf");
+  if (text.includes("gti")) fitment.push("GTI");
+  if (text.includes("jetta")) fitment.push("Jetta");
+  if (text.includes("1.8t") || text.includes("1 8t")) fitment.push("1.8T");
+  if (text.includes("2.0l") || text.includes("2 0l")) fitment.push("2.0L");
+  if (text.includes("vr6") || text.includes("r32")) fitment.push("VR6/R32");
   const imageMarkup = image
-    ? '<img src="' + escapeHTML(image) + '" alt="' + name + '" loading="lazy" onerror="this.style.display=\\'none\\';this.parentElement.innerHTML=\\'<div class=&quot;image-placeholder&quot;>MK4 PART</div>\\'">'
+    ? '<img src="' + escapeHTML(image) + '" alt="' + name + '" loading="lazy">'
     : '<div class="image-placeholder">MK4 PART</div>';
-  const amazonButton = /^https?:\\/\\//i.test(amazon) ? '<a href="' + escapeHTML(amazon) + '" target="_blank" rel="noopener noreferrer sponsored" class="btn amazon">AMAZON ↗</a>' : "";
-  const ebayButton = /^https?:\\/\\//i.test(ebay) ? '<a href="' + escapeHTML(ebay) + '" target="_blank" rel="noopener noreferrer sponsored" class="btn ebay">VIEW ON EBAY ↗</a>' : "";
+  const amazonButton = (amazon.startsWith("https://") || amazon.startsWith("http://")) ? '<a href="' + escapeHTML(amazon) + '" target="_blank" rel="noopener noreferrer sponsored" class="btn amazon">AMAZON ↗</a>' : "";
+  const ebayButton = (ebay.startsWith("https://") || ebay.startsWith("http://")) ? '<a href="' + escapeHTML(ebay) + '" target="_blank" rel="noopener noreferrer sponsored" class="btn ebay">VIEW ON EBAY ↗</a>' : "";
   const div = document.createElement("article");
   div.className = "card" + (isPick ? " pick-card" : "");
   div.innerHTML = '<div class="card-image">' + imageMarkup + '</div><div class="card-content">' +
