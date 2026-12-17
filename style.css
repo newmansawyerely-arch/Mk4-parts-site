@@ -160,3 +160,15 @@ select option { background:#17232d; color:white; }
 .pagination button { min-width:42px; min-height:40px; padding:0 13px; border:1px solid #465660; background:#17232d; color:var(--text); font-size:10px; font-weight:800; letter-spacing:.5px; cursor:pointer; }
 .pagination button:hover:not(:disabled),.pagination button[aria-current="page"] { border-color:var(--accent); background:var(--accent); color:var(--bg); }
 .pagination button:disabled { opacity:.35; cursor:not-allowed; }
+
+
+/* Featured top picks */
+.best-picks { max-width:1440px; margin:0 auto; padding:46px clamp(18px,5vw,76px) 52px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#15222c,#101820); }
+.best-seller-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+.pick-card { border-color:rgba(214,255,63,.28); }
+.pick-card .card-image { height:170px; }
+.pick-label { display:inline-flex; margin-bottom:8px; padding:5px 7px; background:rgba(214,255,63,.12); color:var(--accent); font-size:8px; font-weight:800; letter-spacing:1px; }
+.picks-note { margin:16px 0 0; color:#8998a2; font-size:10px; line-height:1.6; }
+@media(max-width:1050px) { .best-seller-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:720px) { .best-picks { padding-top:36px; padding-bottom:38px; } .best-seller-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .best-seller-grid .card-image { height:145px; } }
+@media(max-width:390px) { .best-seller-grid { grid-template-columns:1fr; } .best-seller-grid .card-image { height:210px; } }
