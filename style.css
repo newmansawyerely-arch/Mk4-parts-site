@@ -152,3 +152,11 @@ select option { background:#17232d; color:white; }
 .search-amazon-btn { min-height:46px; padding:0 14px; border:1px solid #74828c; background:transparent; color:var(--text); font-size:10px; font-weight:800; letter-spacing:.8px; cursor:pointer; }
 .search-amazon-btn:hover { border-color:var(--accent); color:var(--accent); }
 @media(max-width:720px){ .search-amazon-btn { grid-column:1/-1; width:100%; } }
+
+
+/* Catalog pagination */
+.pagination { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px; margin-top:28px; }
+.pagination:empty { display:none; }
+.pagination button { min-width:42px; min-height:40px; padding:0 13px; border:1px solid #465660; background:#17232d; color:var(--text); font-size:10px; font-weight:800; letter-spacing:.5px; cursor:pointer; }
+.pagination button:hover:not(:disabled),.pagination button[aria-current="page"] { border-color:var(--accent); background:var(--accent); color:var(--bg); }
+.pagination button:disabled { opacity:.35; cursor:not-allowed; }
