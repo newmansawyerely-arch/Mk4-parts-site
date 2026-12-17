@@ -172,3 +172,34 @@ select option { background:#17232d; color:white; }
 @media(max-width:1050px) { .best-seller-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:720px) { .best-picks { padding-top:36px; padding-bottom:38px; } .best-seller-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .best-seller-grid .card-image { height:145px; } }
 @media(max-width:390px) { .best-seller-grid { grid-template-columns:1fr; } .best-seller-grid .card-image { height:210px; } }
+
+
+/* Search-friendly buying guide */
+.home-nav,.guide-nav{display:flex;align-items:center;gap:20px}
+.home-nav a,.guide-nav a{color:var(--text);font-size:10px;font-weight:800;letter-spacing:1px;text-decoration:none}
+.home-nav a:hover,.guide-nav a:hover{color:var(--accent)}
+.garage-guide-link{margin:0 0 22px}
+.garage-guide-link a{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1px;text-decoration:none}
+.buying-guide{max-width:1100px;margin:0 auto;padding:0 24px 70px}
+.guide-hero{padding:72px 0 52px;border-bottom:1px solid var(--line)}
+.guide-hero h1{max-width:850px;margin:12px 0;font-family:'Barlow Condensed',sans-serif;font-size:clamp(44px,8vw,82px);line-height:.95;font-weight:800}
+.guide-hero h1 em{color:var(--accent);font-style:normal}
+.guide-hero>p:not(.eyebrow){max-width:720px;color:var(--muted);font-size:16px;line-height:1.8}
+.guide-toc{display:flex;flex-wrap:wrap;gap:12px 22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.guide-toc strong{width:100%;color:var(--accent);font-size:10px;letter-spacing:1px}
+.guide-toc a{color:var(--text);font-size:12px;text-decoration:none}
+.guide-copy{padding:42px 0;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+.guide-copy h2{margin:6px 0 18px;font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,5vw,48px);line-height:1}
+.guide-copy h3{margin:26px 0 8px;font-size:17px}
+.guide-copy p,.guide-copy li{color:var(--muted);font-size:14px;line-height:1.85}
+.guide-copy ul{padding-left:22px}
+.buy-grid{display:grid;gap:16px;margin-top:24px}
+.buy-card{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center;padding:18px;border:1px solid var(--line);background:#15222c}
+.buy-card img{width:100%;height:160px;object-fit:contain;background:#fff}
+.buy-card h3{margin:6px 0;font-size:18px}
+.buy-card p{margin:6px 0;font-size:12px}
+.buy-price{color:var(--accent)!important;font-size:22px!important;font-weight:800}
+.buy-button{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:13px 16px;background:var(--accent);color:#101820;font-size:10px;font-weight:900;letter-spacing:.7px;text-decoration:none}
+.fitment-panel{padding:30px;margin-top:30px;border:1px solid var(--line);background:#15222c}
+.guide-cta{text-align:center;border:0}
+@media(max-width:650px){.home-nav{gap:10px}.home-nav a{font-size:9px}.guide-hero{padding:48px 0 36px}.buy-card{grid-template-columns:1fr;gap:12px}.buy-card img{height:190px}.buying-guide{padding-left:18px;padding-right:18px}.guide-copy{padding:32px 0}}
